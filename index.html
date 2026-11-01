@@ -284,6 +284,26 @@
         font-size: 24px;
       }
     }
+
+    /* Local recommendations, consistent with the original guide */
+    .arrival-alert {margin-top:22px;padding:20px;border:1px solid #d4b875;border-left:4px solid #b18b3e;border-radius:20px;background:#faf5e9;}
+    .arrival-alert h2 {font-size:22px;margin-bottom:10px;}
+    .arrival-alert p {margin:8px 0;}
+    .primary-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+    #restaurants-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:18px 0;}
+    #restaurants-list>li {margin:0;padding:20px;border:1px solid #d4dbe5;border-radius:20px;display:flex;flex-direction:column;gap:10px;}
+    #restaurants-list>li.partner {background:#edf1f8;border-color:#a5b4ce;}
+    #restaurants-list h4 {margin:0;font-size:19px;}
+    .place-area {font-size:14px;color:var(--muted);}
+    .place-badge {font-size:12px;font-weight:700;color:var(--primary);}
+    .place-note {margin:0;font-size:15px;}
+    .place-actions {display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:8px;}
+    .place-actions a {color:var(--primary);font-weight:600;min-height:36px;display:inline-flex;align-items:center;text-underline-offset:3px;}
+    .shopping-block {padding:22px 0;margin-top:22px;border-top:1px solid #d4dbe5;border-bottom:1px solid #d4dbe5;}
+    #suggestions-card {scroll-margin-top:20px;}
+    a:focus-visible,button:focus-visible {outline:3px solid #9caed1;outline-offset:4px;}
+    @media(max-width:700px){.primary-grid,#restaurants-list{grid-template-columns:1fr;}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
@@ -309,7 +329,12 @@
           <button type="button" class="lang-btn" data-lang="es">Español</button>
         </div>
 
+        <section class="arrival-alert" aria-labelledby="arrival-warning-title">
+          <h2 id="arrival-warning-title"></h2><p id="arrival-warning-text"></p>
+          <p id="arrival-warning-after"></p>
+        </section>
         <div class="button-grid primary-grid">
+          <a class="action-btn" id="local-shortcut" href="#suggestions-card"></a>
           <a class="action-btn" id="map-btn" href="#" target="_blank" rel="noopener noreferrer"></a>
           <a class="action-btn" id="whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"></a>
         </div>
@@ -406,16 +431,11 @@
         <ul id="restaurants-list"></ul>
       </div>
 
+      <div class="shopping-block"><h3 id="shopping-title"></h3><p id="shopping-text"></p><a class="doc-btn" id="shopping-map" href="https://maps.app.goo.gl/gu9ccc3EEvBu4wPu8" target="_blank" rel="noopener noreferrer"></a></div>
       <div id="attractions-block">
         <h3 id="attractions-title" style="margin-top:20px;"></h3>
         <ul id="attractions-list"></ul>
       </div>
-    </section>
-
-    <section class="card" id="map-card">
-      <h2 id="map-title"></h2>
-      <p id="map-text"></p>
-      <p id="coords-row"><strong id="coords-label"></strong> <span id="coords-value"></span></p>
     </section>
 
     <section class="card" id="utility-card">
@@ -1083,6 +1103,30 @@
       }
     }
 
+
+    const LOCAL_TEXT = {"it": ["Importante: arrivate dal Municipio", "Per raggiungere la casa, impostate «Municipio di Fossa» nel navigatore. Non inserite Via della Baronessa 5: il percorso suggerito può portarvi dalla parte sbagliata.", "La casa si trova subito dopo Piazza del Municipio. Parcheggiate sulla strada principale e seguite le istruzioni di accesso qui sotto.", "📍 Apri il punto di arrivo", "🍴 Consigli di zona", "Da scoprire nei dintorni", "Dove mangiare e bere", "Convenzione ospiti", "Prenotate specificando che soggiornate al B&B di Marco Ricci per usufruire della tariffa agevolata riservata ai nostri ospiti.", "Altri locali nei dintorni, senza convenzione.", "Chiama", "Indicazioni", "Sito", "Spesa e negozi · Bazzano", "Per la spesa e le necessità quotidiane, raggiungete la zona commerciale di Bazzano, vicino alla stazione ferroviaria: a pochi minuti in auto dall’appartamento trovate alimentari, ferramenta, bazar e altri negozi.", "📍 Raggiungi la zona commerciale", "Contattate sempre il locale per verificare apertura e disponibilità e prenotare."], "en": ["Important: arrive via the Town Hall", "To reach the house, enter “Municipio di Fossa” in your navigation app. Do not enter Via della Baronessa 5: the suggested route may take you to the wrong side.", "The house is just beyond Piazza del Municipio. Park on the main road and follow the access instructions below.", "📍 Open the arrival point", "🍴 Local tips", "Explore the area", "Where to eat and drink", "Guest offer", "When booking, say that you are staying at “B&B di Marco Ricci” to receive the preferential rate for our guests.", "Other nearby places, without a guest offer.", "Call", "Directions", "Website", "Shopping · Bazzano", "For groceries and everyday essentials, head to the Bazzano shopping area near the railway station, a short drive from the apartment. You will find food shops, hardware stores, general stores and other shops.", "📍 Find the shopping area", "Always contact the venue to check opening times and availability and to book."], "de": ["Wichtig: Anfahrt über das Rathaus", "Geben Sie im Navi „Municipio di Fossa“ ein. Geben Sie nicht Via della Baronessa 5 ein: Die vorgeschlagene Route kann auf die falsche Seite führen.", "Das Haus liegt direkt hinter der Piazza del Municipio. Parken Sie an der Hauptstraße und folgen Sie der Zugangsbeschreibung unten.", "📍 Ankunftspunkt öffnen", "🍴 Tipps für die Umgebung", "Die Umgebung entdecken", "Essen und Trinken", "Gästevorteil", "Geben Sie bei der Reservierung an, dass Sie im „B&B di Marco Ricci“ wohnen, um den Sondertarif für unsere Gäste zu erhalten.", "Weitere Lokale in der Umgebung ohne Gästevereinbarung.", "Anrufen", "Route", "Website", "Einkaufen · Bazzano", "Für Lebensmittel und den täglichen Bedarf fahren Sie zum Einkaufsgebiet Bazzano nahe dem Bahnhof, nur wenige Autominuten von der Wohnung entfernt. Dort finden Sie Lebensmittelgeschäfte, Eisenwarenläden, Gemischtwarenläden und weitere Geschäfte.", "📍 Zum Einkaufsgebiet", "Bitte kontaktieren Sie das Lokal, um Öffnungszeiten und Verfügbarkeit zu prüfen und zu reservieren."], "fr": ["Important : arrivez par la mairie", "Pour rejoindre la maison, saisissez « Municipio di Fossa » dans votre GPS. Ne saisissez pas Via della Baronessa 5 : le trajet proposé peut vous conduire du mauvais côté.", "La maison se trouve juste après Piazza del Municipio. Garez-vous sur la route principale et suivez les indications d’accès ci-dessous.", "📍 Ouvrir le point d’arrivée", "🍴 Conseils locaux", "Découvrir les environs", "Où manger et boire", "Avantage voyageurs", "Lors de la réservation, précisez que vous séjournez au « B&B di Marco Ricci » pour bénéficier du tarif préférentiel réservé à nos voyageurs.", "Autres établissements à proximité, sans convention.", "Appeler", "Itinéraire", "Site", "Courses et commerces · Bazzano", "Pour vos courses, rendez-vous dans la zone commerciale de Bazzano, près de la gare, à quelques minutes en voiture de l’appartement : alimentation, quincaillerie, bazars et autres commerces.", "📍 Rejoindre la zone commerciale", "Contactez toujours l’établissement pour vérifier les horaires et les disponibilités et réserver."], "es": ["Importante: llegad por el ayuntamiento", "Para llegar a la casa, introducid «Municipio di Fossa» en el navegador. No introduzcáis Via della Baronessa 5: la ruta sugerida puede llevaros al lado equivocado.", "La casa está justo después de Piazza del Municipio. Aparcad en la carretera principal y seguid las instrucciones de acceso de abajo.", "📍 Abrir el punto de llegada", "🍴 Consejos de la zona", "Descubrir los alrededores", "Dónde comer y beber", "Ventaja para huéspedes", "Al reservar, indicad que os alojáis en el «B&B di Marco Ricci» para obtener la tarifa especial para nuestros huéspedes.", "Otros locales cercanos, sin convenio.", "Llamar", "Cómo llegar", "Web", "Compras y tiendas · Bazzano", "Para la compra y las necesidades diarias, id a la zona comercial de Bazzano, cerca de la estación de tren, a pocos minutos en coche del apartamento. Encontraréis alimentación, ferreterías, bazares y otras tiendas.", "📍 Ir a la zona comercial", "Contactad siempre con el local para consultar horarios y disponibilidad y reservar."]};
+    const LOCAL_PLACES = [["Agriturismo Statale 17", "", "https://www.agriturismostatale17.it", "+393455160661", true], ["LiberaMia · Wine, Book & Coffee", "L’Aquila · centro", "https://www.liberamiawinebookandcoffee.it", "+393383337524", true], ["Old City", "", "https://pizzeriaoldcity.it", "", false], ["La Radice", "Cavalletto d’Ocre", "https://www.laradice.com", "+390862751999", false], ["Visconti Kitchen", "San Demetrio ne’ Vestini", "https://visconti-cookingexperience.com/kitchen/", "+393281511491", false], ["Mordi e Fuggi", "San Demetrio ne’ Vestini", "", "+390862810172", false], ["Trattoria Le Grotte", "Stiffe", "", "+39086286414", false], ["Al Chicchirichì", "Stiffe", "", "+39086286135", false]];
+    function renderLocalGuide(lang) {
+      const v=LOCAL_TEXT[lang];
+      const fields={'arrival-warning-title':0,'arrival-warning-text':1,'arrival-warning-after':2,'arrival-map-btn':3,'local-shortcut':4,'suggestions-title':5,'restaurants-title':6,'shopping-title':13,'shopping-text':14,'shopping-map':15};
+      Object.entries(fields).forEach(([id,index])=>setText(id,v[index]));
+      setText('map-btn',v[3]);
+      const list=document.getElementById('restaurants-list');list.replaceChildren();
+      const link=(text,url)=>{const a=document.createElement('a');a.textContent=text;a.href=url;if(!url.startsWith('tel:')){a.target='_blank';a.rel='noopener noreferrer';}return a;};
+      LOCAL_PLACES.forEach(([name,area,url,phone,partner])=>{
+        const li=document.createElement('li'); if(partner){li.className='partner';const b=document.createElement('span');b.className='place-badge';b.textContent=v[7];li.append(b);}
+        const h=document.createElement('h4');h.textContent=name;li.append(h);
+        if(area){const a=document.createElement('span');a.className='place-area';a.textContent=area;li.append(a);}
+        if(partner){const note=document.createElement('p');note.className='place-note';note.textContent=v[8];li.append(note);}
+        const actions=document.createElement('div');actions.className='place-actions';
+        if(phone)actions.append(link(v[10]+' '+phone,'tel:'+phone));
+        actions.append(link(v[11],'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name+' '+(area||'L’Aquila Abruzzo'))));
+        if(url)actions.append(link(v[12],url));li.append(actions);list.append(li);
+      });
+      let note=document.getElementById('restaurant-opening-note');
+      if(!note){note=document.createElement('p');note.id='restaurant-opening-note';note.className='muted';list.after(note);}note.textContent=v[16];
+    }
+
     function setLanguage(lang) {
       const normalizedLang = CONTENT[lang] ? lang : "it";
       const t = CONTENT[normalizedLang];
@@ -1240,6 +1284,7 @@
         btn.classList.toggle("active", btn.dataset.lang === normalizedLang);
       });
 
+      renderLocalGuide(normalizedLang);
       try {
         localStorage.setItem("guestGuideLang", normalizedLang);
       } catch (e) {}
