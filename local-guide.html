@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gran Sasso Mountain Retreat · Il territorio</title>
+<meta name="theme-color" content="#2c4235">
+<style>
+:root{--bg:#f1efe6;--paper:#fffdf9;--ink:#334438;--muted:#626b5b;--green:#426048;--gold:#80623b;--line:#d9d8c9;--serif:Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 var(--sans)}
+.wrap{max-width:1184px;margin:auto;padding:20px 26px 35px}a{color:var(--green);text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #ad8b54;outline-offset:3px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:18px}.brand{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);gap:3px}.brand strong{font:400 25px/1.1 var(--serif);letter-spacing:-.04em}.brand small{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+select{font:650 13px var(--sans);min-height:44px;background:var(--paper);border:1px solid #b8bca9;color:var(--ink);border-radius:999px;padding:8px 12px;max-width:135px}
+.hero{position:relative;isolation:isolate;border-radius:16px;min-height:350px;display:flex;flex-direction:column;justify-content:center;padding:38px 36px;background:#314638 url("./gran-sasso-landscape.webp") center 52%/cover;color:#fffdf9;overflow:hidden}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(31,53,40,.96),rgba(31,53,40,.78) 44%,rgba(31,53,40,.09))}
+h1,h2,h3{font:400 36px/1.15 var(--serif);letter-spacing:-.025em;margin:0}h1{font-size:clamp(36px,5vw,58px);max-width:17ch;margin-bottom:12px}h2{font-size:clamp(29px,3.8vw,40px);margin-bottom:10px}h3{font-size:25px}p{margin:0}.hero p{max-width:46ch;color:#f5f0e2}.image-note{position:absolute;top:14px;right:14px;font-size:10px;background:#26392dc4;padding:4px 8px;border-radius:5px}
+.back-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:6px 0 12px;font-size:14px;font-weight:650;text-decoration:none}.back-link:before{content:"←"}
+.jump{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:13px 0 24px}.jump a{background:var(--paper);padding:12px 14px;min-height:50px;text-align:center;border:1px solid var(--line);border-radius:8px;text-decoration:none;font:19px/1.2 var(--serif);display:grid;place-items:center;overflow-wrap:anywhere}.jump a:hover{background:#e8ebdd}
+.section{padding:21px 0 9px}.section>p{color:var(--muted);max-width:90ch;margin:0 0 16px}.section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:15px 0}.card{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:22px;box-shadow:0 6px 24px rgba(44,64,43,.06);display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.card h3 a{color:var(--ink);text-decoration:none}.card h3 a:hover{text-decoration:underline}.address{font-size:13px;color:var(--muted);font-weight:550}.card p{font-size:15px;line-height:1.55}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:8px 13px;min-height:43px;line-height:1.3;font-size:13px;font-weight:650;border:1px solid #aeb8a1;border-radius:7px;text-decoration:none}.btn:hover{background:#e8ebdd}.btn-primary{background:var(--green);border-color:var(--green);color:white}.btn-primary:hover{background:#334e3b}
+.featured{position:relative;background:linear-gradient(112deg,#fffdf5,#f3ead4);border:1px solid #d5bd85;border-left:4px solid #b1884d;padding:30px 32px;gap:12px;max-width:none}.featured h3{font-size:clamp(30px,4vw,47px)}.featured .address{font-size:15px}.featured p{max-width:84ch;font-size:16px}.offer{padding:11px 14px;background:#f8efd9;border:1px solid #ddcba1;border-radius:8px}.offer-label{color:var(--gold);font:700 11px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.12em}.partner{border-top:3px solid #b1884d}.partner .offer{font-size:14px}
+.safety{border-left:3px solid #a48b56;background:#f8f2e4;color:#5d573e;border-radius:8px;padding:14px 17px;font-size:14px;margin:14px 0 5px}.safety .btn{margin-top:8px}.season-winter h2{color:#36505b}.season-summer h2{color:#446948}.season-culture h2{color:#795d3a}
+.footer{margin:18px 0 0;border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+@media(max-width:700px){.wrap{padding:12px 12px 24px}.header{padding-bottom:8px;gap:8px}.brand strong{font-size:20px}.brand small{font-size:9px}.hero{padding:25px 20px;min-height:280px}.hero:before{background:linear-gradient(90deg,rgba(31,53,40,.93),rgba(31,53,40,.65) 65%,rgba(31,53,40,.28))}.image-note{top:9px;right:9px}.jump{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:16px}.jump a{font-size:17px;padding:10px}.section{padding:18px 0 4px}.section-grid{grid-template-columns:1fr;gap:11px}.card{padding:19px 17px}.featured{padding:23px 20px}.actions{gap:7px}.btn{font-size:12px;padding:8px 11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="header"><a class="brand back-destination" href="./index.html?lang=it"><strong>Gran Sasso Mountain Retreat</strong><small>F.G.A. House Solutions</small></a><select id="languageMenu" aria-label="Lingua"><option value="it">Italiano</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option></select></header>
+<a class="back-link back-destination" href="./index.html?lang=it" data-copy="back">Torna alla guida dell’alloggio</a>
+<section class="hero"><span class="image-note" data-copy="illustrative">Immagine evocativa</span><h1 data-copy="title">Gran Sasso, ogni stagione.</h1><p data-copy="subtitle"></p></section>
+<nav class="jump"><a href="#inverno" data-copy="winter">Inverno</a><a href="#estate" data-copy="summer">Estate</a><a href="#tutto-anno" data-copy="culture">Tutto l’anno</a><a href="#statale17" id="dining-nav">Dove mangiare</a></nav>
+<section class="section" id="statale17"><article class="card featured" id="featured"></article></section>
+<section class="section season-winter" id="inverno"><h2><span data-copy="winter"></span> · <span data-copy="winterSub"></span></h2><div class="section-grid" id="winter-grid"></div><div class="safety"><p data-copy="winterNote"></p><a class="btn" href="https://meteomont.carabinieri.it/home" target="_blank" rel="noopener noreferrer" data-copy="weather">Bollettino neve e valanghe</a></div></section>
+<section class="section season-summer" id="estate"><h2><span data-copy="summer"></span> · <span data-copy="summerSub"></span></h2><div class="section-grid" id="summer-grid"></div><div class="safety"><p data-copy="summerNote"></p></div></section>
+<section class="section season-culture" id="tutto-anno"><h2><span data-copy="culture"></span> · <span data-copy="cultureSub"></span></h2><div class="section-grid" id="culture-grid"></div><div class="safety"><p data-copy="cultureNote"></p></div></section>
+<section class="section" id="ristoranti"><h2 data-copy="otherDining"></h2><div class="section-grid" id="dining-grid"></div><p id="venue-note"></p></section>
+<section class="card" id="shopping"><h3 id="shopping-title"></h3><p id="shopping-text"></p><div class="actions"><a class="btn" href="https://maps.app.goo.gl/gu9ccc3EEvBu4wPu8" target="_blank" rel="noopener noreferrer" id="shopping-map"></a></div></section>
+<section class="section"><h2 data-copy="more"></h2><div class="actions"><a class="btn" href="https://www.gransassolagapark.it/" target="_blank" rel="noopener noreferrer" data-copy="park"></a><a class="btn" href="https://www.italia.it/it/abruzzo/l-aquila" target="_blank" rel="noopener noreferrer">Italia.it · L’Aquila</a></div></section>
+<footer class="footer"><a class="back-link back-destination" href="./index.html?lang=it" data-copy="back"></a><span>F.G.A. House Solutions</span></footer>
+</div><script src="./local-data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e;}
+function link(txt,href,primary=false){const a=el("a","btn"+(primary?" btn-primary":""),txt);a.href=href;if(!href.startsWith("tel:")){a.target="_blank";a.rel="noopener noreferrer";}return a;}
+function maps(item){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(item.mapquery);}
+function title(card,item){const h=el("h3");const a=el("a","",item.name);a.href=item.url||maps(item);a.target="_blank";a.rel="noopener noreferrer";h.append(a);card.append(h,el("div","address",item.address));}
+function cardFor(item,lang){const v=LOCAL.text[lang],card=el("article","card");title(card,item);card.append(el("p","",item.desc[lang]));const actions=el("div","actions");actions.append(link(v[11],maps(item)),link(v[12],item.url));card.append(actions);return card;}
+function diningCard(item,lang,feature=false){const v=LOCAL.text[lang],u=LOCAL.ui;const card=feature?$("featured"):el("article","card"+(item.partner?" partner":""));card.replaceChildren();
+ if(item.partner)card.append(el("div","offer-label",v[7]));title(card,item);
+ if(feature)card.append(el("p","",u.featuredDesc[lang]));
+ if(item.partner)card.append(el("p","offer",v[8]));
+ const actions=el("div","actions");
+ if(item.phone)actions.append(link(feature?u.reserve[lang]+" · "+item.phone:v[10]+" "+item.phone,"tel:"+item.phone,feature));
+ actions.append(link(v[11],maps(item)));
+ if(item.url)actions.append(link(v[12],item.url));
+ card.append(actions);return card;}
+function setLanguage(lang){if(!LANGS.includes(lang))lang="it";document.documentElement.lang=lang;
+ const u=LOCAL.ui,v=LOCAL.text[lang];document.title="Gran Sasso Mountain Retreat · "+u.territory[lang];$("languageMenu").value=lang;$("languageMenu").setAttribute("aria-label",u.lang[lang]);
+ document.querySelectorAll("[data-copy]").forEach(node=>node.textContent=u[node.dataset.copy][lang]);
+ document.querySelectorAll(".back-destination").forEach(node=>node.href="./index.html?lang="+lang);
+ $("dining-nav").textContent=v[6];$("venue-note").textContent=v[16];$("shopping-title").textContent=v[13];$("shopping-text").textContent=v[14];$("shopping-map").textContent=v[15].replace(/^📍\s*/,"");
+ for(const key of ["winter","summer","culture"]){const list=$(key+"-grid");list.replaceChildren(...LOCAL[key].map(item=>cardFor(item,lang)));}
+ diningCard(LOCAL.dining[0],lang,true);$("dining-grid").replaceChildren(...LOCAL.dining.slice(1).map(item=>diningCard(item,lang)));
+ try{localStorage.setItem("guestGuideLang",lang);const url=new URL(location.href);url.searchParams.set("lang",lang);if(location.protocol!=="file:")history.replaceState(null,"",url);}catch(e){}
+}
+$("languageMenu").addEventListener("change",e=>setLanguage(e.target.value));
+let initial=new URLSearchParams(location.search).get("lang");if(!LANGS.includes(initial)){try{initial=localStorage.getItem("guestGuideLang");}catch(e){}}setLanguage(initial);
+</script></body></html>
